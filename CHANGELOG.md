@@ -7,7 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-11-30
+
 ### Security
+- **Dependency security refresh** - `uv.lock` upgraded to patched releases for
+  all open advisories (nltk, authlib, aiohttp, urllib3, virtualenv,
+  cryptography, certifi, anyio, pyarrow, setuptools and others).
 - **Removed HTTPS→HTTP credential-leak fallback in zone detection** - The zone
   detection logic in `py_autotask/auth.py` previously, on a 404 response,
   retried the request over an unencrypted `http://` connection. Because the
@@ -22,6 +27,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `CODE_OF_CONDUCT.md` (Contributor Covenant).
 
 ### Changed
+- **Python 3.10+ is now required.** Python 3.8 and 3.9 are end-of-life and
+  most patched dependency releases no longer support them. CI now covers
+  3.10–3.13.
 - **mypy is now an enforceable gate.** The `[tool.mypy]` config was relaxed
   from an always-failing strict mode (which produced thousands of pre-existing
   errors) to a sane non-strict baseline. `mypy py_autotask/` now exits 0, so
