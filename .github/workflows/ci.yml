@@ -56,16 +56,19 @@ jobs:
     name: Test Suite
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         # Streamlined matrix: Test core Python versions on Linux, latest on other OS
         include:
-          # Linux: Test Python 3.8 (min), 3.11 (current), 3.12 (latest)
+          # Linux: Test Python 3.10 (min), 3.11, 3.12, 3.13 (latest)
           - os: ubuntu-latest
-            python-version: '3.8'
+            python-version: '3.10'
           - os: ubuntu-latest
             python-version: '3.11'
           - os: ubuntu-latest
             python-version: '3.12'
+          - os: ubuntu-latest
+            python-version: '3.13'
           # Windows & macOS: Only test latest stable Python
           - os: windows-latest
             python-version: '3.11'
